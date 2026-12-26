@@ -1,0 +1,68 @@
+services:
+  - type: web
+    name: ascii-portrait-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 2
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: ENVIRONMENT
+        value: production
+      - key: APP_NAME
+        value: ASCII Portrait Generator API
+      - key: APP_VERSION
+        value: "1.0.0"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "10"
+      - key: MAX_IMAGE_PIXELS
+        value: "25000000"
+      - key: DEFAULT_ASCII_WIDTH
+        value: "120"
+      - key: MIN_ASCII_WIDTH
+        value: "20"
+      - key: MAX_ASCII_WIDTH
+        value: "240"
+      - key: MAX_ASCII_HEIGHT
+        value: "220"
+      - key: MIN_FONT_SIZE
+        value: "6"
+      - key: MAX_FONT_SIZE
+        value: "28"
+      - key: DEFAULT_FONT_SIZE
+        value: "14"
+      - key: MAX_OUTPUT_PNG_PIXELS
+        value: "24000000"
+      - key: MAX_EXPORT_PNG_PIXELS
+        value: "32000000"
+      - key: MAX_SHARE_SIZE_MB
+        value: "10"
+      - key: CONVERT_RATE_LIMIT_PER_MINUTE
+        value: "30"
+      - key: EXPORT_RATE_LIMIT_PER_MINUTE
+        value: "20"
+      - key: SHARE_RATE_LIMIT_PER_MINUTE
+        value: "10"
+      - key: DELETE_RATE_LIMIT_PER_MINUTE
+        value: "20"
+      - key: SUPABASE_STORAGE_BUCKET
+        value: ascii-portraits
+      - key: SUPABASE_SHARES_TABLE
+        value: shared_portraits
+      # Configure these exact deployment values & secrets in the Render Dashboard:
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PUBLIC_APP_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      # Preferred: new Supabase Secret API Key (`sb_secret_...`)
+      - key: SUPABASE_SECRET_KEY
+        sync: false

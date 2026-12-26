@@ -1,0 +1,70 @@
+.share-privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  background: var(--accent-soft);
+  color: #a7f3d0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.share-privacy-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.share-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.share-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.share-success-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.share-copy-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-copy-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background: rgba(9, 10, 15, 0.82);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.share-copy-input--secret {
+  color: #fde68a;
+}
+
+.share-inline-icon {
+  vertical-align: -1px;
+  margin-right: 5px;
+  color: var(--status-warn);
+}

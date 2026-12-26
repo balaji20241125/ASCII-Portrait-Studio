@@ -1,0 +1,118 @@
+.compare-wrapper {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+}
+
+.compare-stage {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  max-height: 540px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background: var(--bg-inset);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.compare-stage--dragging {
+  cursor: grabbing;
+}
+
+.compare-stage__img {
+  display: block;
+  max-width: 100%;
+  max-height: 540px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.compare-stage__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.compare-stage__img--top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.compare-badge {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(9, 10, 15, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+.compare-badge--left {
+  left: 12px;
+}
+
+.compare-badge--right {
+  right: 12px;
+  color: #6ee7b7;
+}
+
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 32px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.compare-handle:focus-visible .compare-handle__knob {
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.55), 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.compare-handle__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.75);
+}
+
+.compare-handle__knob {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(245, 245, 247, 0.95);
+  color: #090a0f;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform var(--transition-fast);
+}
+
+.compare-stage:hover .compare-handle__knob,
+.compare-stage--dragging .compare-handle__knob {
+  transform: scale(1.08);
+}
