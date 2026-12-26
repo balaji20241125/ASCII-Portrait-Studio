@@ -47,10 +47,15 @@ create index if not exists idx_shared_portraits_created_at
   on public.shared_portraits (created_at desc);
 
 -- Lock down direct client access: all reads, writes, and deletes flow through FastAPI
--- using the backend-only secret key (which bypasses RLS safely after validation).
+-- using the backend-only secret key (which acts as service_role and bypasses RLS).
 alter table public.shared_portraits enable row level security;
 
 revoke all on public.shared_portraits from anon, authenticated;
+
+-- Explicitly grant backend service_role privileges required by PostgREST (prevents 403 / 42501).
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.shared_portraits to service_role;
+grant usage, select on sequence public.shared_portraits_id_seq to service_role;
 ```
 
 > **Why lock down `anon`/`authenticated`?**  

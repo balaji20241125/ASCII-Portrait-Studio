@@ -280,7 +280,8 @@ class ShareService:
                 cfg,
                 {
                     "Content-Type": "image/png",
-                    "Cache-Control": "31536000",
+                    # Short TTL balances CDN caching with timely removal after creator deletion.
+                    "Cache-Control": "300",
                     "x-upsert": "false",
                 },
             ),
